@@ -1,66 +1,66 @@
-# LightX2V-Skills
+# LightX2V Studio Skills
 
-[English](README.md)
+[English](README.md) · [LightX2V Studio](https://x2v.light-ai.top) · [CLI 使用教程](https://github.com/ModelTC/lightx2v-studio-cli/blob/main/README.zh-CN.md) · [API 文档](https://x2v.light-ai.top/api-docs)
 
-**LightX2V** 的 Agent Skills 仓库，让 Cursor 等 AI 助手通过 [x2v.light-ai.top](https://x2v.light-ai.top) 完成 AI 图像/视频生成。
+在 Codex 等 AI 助手里用 LightX2V Studio 创作图片、视频和数字人口播。同一张图可以先对比模型和积分，选定后再生成。在 Studio 画布上可以查看进度、单独重做一版，或找回上次的结果。
 
-**Skills 目录：** https://skills.sh/ModelTC/LightX2V-Skills
+> 用 LightX2V 给这张咖啡产品图选两个适合做 5 秒竖屏广告的视频模型。比较运镜效果预期，列出每版积分和合计。只询价，不上传原图，不生成。
 
-## Codex 插件候选版
+## 选一种用法
 
-[LightX2V Studio](plugins/lightx2v-studio/README.md) 使用本地 CLI，支持同一素材对比模型和积分、按选择生成、在右侧画布查看进度与找回结果。插件 0.3.0-rc.3 的报价和对比程序兼容 CLI 0.3.6、0.3.7。使用旧插件时先更新插件，再更新 CLI。
-
-只装新版 CLI 也能在 Codex 直接说「用 LightX2V 比较两款视频模型，只询价」。0.3.7 候选修订版允许 Codex 自动选择 `lightx2v-use`，需要时仍可输入 `$lightx2v-use`。安装插件后也能从 `@LightX2V Studio` 进入。见[打包和验收](docs/lightx2v-use-acceptance.md)及 [MCP 能力对照](docs/lightx2v-use-mcp.md)。
-
-## Skills
-
-| Skill | 用途 |
+| 我想做什么 | 从哪里开始 |
 | --- | --- |
-| [`lightx2v-use`](plugins/lightx2v-studio/skills/studio-entry/lightx2v-use.md) | 分镜、选模型、报价、对比与找回。由 CLI 注册，插件在缺少本地 Skill 时使用同一份说明。 |
-| [`lightx2v-canvas`](distributions/cli/lightx2v-canvas.md) | CLI 参数、画布编辑、锚点、脚本、排错与恢复。保留原有命令和参考资料。 |
-| `lightx2v-ai-video-generation` | 使用直接 HTTP 或 `lightx2v` CLI 生成图片、视频、数字人口播、音视频、图片超分 ISR、视频超分 VSR、动作迁移、TTS、音色克隆和工作流任务，并按实时接口发现能力。 |
+| 直接说需求，让 Codex 选模型、报价和接着创作 | 安装 CLI 0.3.7，使用 [`lightx2v-use`](plugins/lightx2v-studio/skills/studio-entry/lightx2v-use.md) |
+| 查画布命令、编辑节点或排查任务 | 同一套 CLI 自带 [`lightx2v-canvas`](distributions/cli/lightx2v-canvas.md) |
+| 从 `@LightX2V Studio` 进入，使用图标和三个开场问题 | 在 CLI 基础上安装 [Codex 插件](plugins/lightx2v-studio/README.md) |
+| 在 Cursor 等助手中通过 HTTP API 或 CLI 调用生成能力 | 单独安装 [`lightx2v-ai-video-generation`](.agents/skills/lightx2v-ai-video-generation/SKILL.md) |
 
-## 单独安装原有的通用生成 Skill
+## 在 Codex 里开始创作
 
-```bash
-npx skills add ModelTC/LightX2V-Skills@lightx2v-ai-video-generation -g -y
-```
+需要 Python 3.10+。如果已安装插件 rc.1 或 rc.2，请先按[插件指南](plugins/lightx2v-studio/README.md)更新插件，再升级 CLI。
 
-CLI 配套的两份 Skill 用 `lightx2v skill install` 同步。不要再把插件目录手动复制到 Agent 的全局路径。
-
-## API 信息来源
-
-- 网站文档：https://x2v.light-ai.top/api-docs
-- Agent 总索引：https://x2v.light-ai.top/llms.txt
-- Agent 可读 Markdown：https://x2v.light-ai.top/api-docs.md
-- OpenAPI 结构：https://x2v.light-ai.top/openapi.json
-- 实时模型目录：https://x2v.light-ai.top/api/v1/model/list
-- 按任务查询实时规格：`https://x2v.light-ai.top/api/v1/model/specs?task=...`
-- Skill：发现并组合上述来源，再选择直接 HTTP 或 CLI 执行。
-
-当前模型和可能变化的媒体限制以实时模型规格为准；请求与响应字段以 OpenAPI 为准；Markdown 负责操作流程和恢复策略。
-
-## CLI
-
-Skill 会教 Agent 如何使用 `lightx2v` 命令行。CLI 需从独立仓库单独安装：
+在 macOS 或 Linux 上安装 [LightX2V CLI](https://github.com/ModelTC/lightx2v-studio-cli)，首次使用时按浏览器提示登录 Studio 账号。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ModelTC/lightx2v-studio-cli/main/install.sh | bash
+lightx2v --version
+lightx2v login
 ```
 
-或：`pip install "git+https://github.com/ModelTC/lightx2v-studio-cli.git"`
+从 0.3.7 起，安装脚本和 `lightx2v update` 会同步两份 Skill。直接用 pip 或 pipx 安装或升级后，运行一次 `lightx2v skill install`。
 
-脚本从公开 main 安装，先用 `lightx2v --version` 核对。0.3.7 的安装脚本与 `lightx2v update` 自动同步两份 Skill，直接使用 pip 或 pipx 安装或升级时需再运行 `lightx2v skill install`。
+新开 Codex 对话，试试上面的询价示例。Codex 可以自动选择创作 Skill，也可以用 `$lightx2v-use` 指定。查画布命令时可用 `$lightx2v-canvas` 或 `lightx2v canvas --help`。
 
-CLI 仓库：https://github.com/ModelTC/lightx2v-studio-cli
+只询价时不上传原始媒体、不创建生成任务。生成前先确认模型、数量和积分。中断后按原任务找回结果，避免重复提交。
 
-## 相关链接
+## 可选的 Codex 插件
 
-- 平台：https://x2v.light-ai.top
-- API 文档：https://x2v.light-ai.top/api-docs
-- Agent 可读文档：https://x2v.light-ai.top/llms.txt
-- OpenAPI：https://x2v.light-ai.top/openapi.json
+使用支持本地插件市场的 Codex，在包含 `.agents` 和 `plugins` 的本仓库根目录执行以下命令。
 
-## 许可证
+```bash
+codex plugin marketplace add "$PWD"
+codex plugin add lightx2v-studio@lightx2v-skills
+codex plugin list
+```
 
-MIT
+新开对话，输入 `@lightx2v`，选择 **LightX2V Studio**。在支持内置浏览器的 Codex 中，可以让助手在右侧打开同一张 Studio 画布，查看各版进度。网页端请登录同一账号。
+
+插件 0.3.0-rc.3 使用本地 CLI。它优先复用已安装的 `lightx2v-use`，使用 CLI 0.3.6 时可读取随插件提供的创作说明。无需手动复制 Skill。插件不会代装 CLI，当前版本不提供远程 MCP 登录。
+
+## 单独安装通用生成 Skill
+
+如果要通过 HTTP API 或 CLI 调用图像、视频、数字人、语音、超分或画布能力，可用 Node.js 和 npx 安装这份独立 Skill。
+
+```bash
+npx skills add ModelTC/LightX2V-Skills --skill lightx2v-ai-video-generation
+```
+
+这条命令只安装通用生成 Skill。使用前可查看 [Skills 目录](https://skills.sh/ModelTC/LightX2V-Skills)和 [API 调用指南](.agents/skills/lightx2v-ai-video-generation/references/direct-api.md)。
+
+## 开发与维护
+
+- 两份 CLI Skill 和插件由本仓库统一维护。参阅[导出与验收](docs/lightx2v-use-acceptance.md)、[画布联动](plugins/lightx2v-studio/skills/studio-entry/references/desktop.md)和 [MCP 接入计划](docs/lightx2v-use-mcp.md)。
+- [Agent 索引](https://x2v.light-ai.top/llms.txt)和 [Markdown 文档](https://x2v.light-ai.top/api-docs.md)介绍画布操作与结果恢复。请求和响应字段见 [OpenAPI](https://x2v.light-ai.top/openapi.json)。
+- 可用模型和输入限制以[实时模型目录](https://x2v.light-ai.top/api/v1/model/list)和 `GET /api/v1/model/specs?task=...` 为准。
+
+[MIT 许可证](LICENSE)
