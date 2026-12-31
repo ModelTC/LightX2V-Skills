@@ -1,0 +1,3 @@
+# These release inputs are byte-compared with the CLI's bundled Skills.
+distributions/cli/** text eol=lf
+plugins/lightx2v-studio/skills/studio-entry/** text eol=lf

@@ -1,0 +1,6 @@
+interface:
+  display_name: "LightX2V CLI · 创作"
+  short_description: "使用本地 LightX2V CLI 比较模型、查看积分和接续画布创作"
+  default_prompt: "用 $lightx2v-use 比较两个适合这张商品图的视频模型，只询价。"
+policy:
+  allow_implicit_invocation: true
