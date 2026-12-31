@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lightx2v-studio",
+  "version": "0.3.0-rc.3",
+  "description": "使用本地 LightX2V CLI 为同一素材对比生成报价，在 Studio 原生画布按选择执行、查看与找回结果。",
+  "license": "MIT",
+  "homepage": "https://x2v.light-ai.top",
+  "keywords": [
+    "lightx2v",
+    "image",
+    "video",
+    "voice",
+    "canvas"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "LightX2V Studio",
+        "shortDescription": "图片、视频、数字人与画布创作",
+        "longDescription": "比较同一提示词或首帧的不同模型与积分，选择要执行的版本，在 Studio 画布看进度、播放并接着修改。也可单独创作图片、视频、数字人口播、语音或分镜。在线操作需要本地 LightX2V CLI（0.3.6 或 0.3.7）和相应账号权限。插件不会自动安装或升级 CLI。",
+        "developerName": "LightX2V Studio",
+        "category": "Creativity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "给冷萃咖啡设计两版 5 秒竖屏广告，只写分镜，不生成视频。",
+          "这张图适合用哪两个模型做视频？比较效果预期和积分，先别生成。",
+          "帮我找回上次在 Studio 做的视频，保存到当前项目，不要重新生成。"
+        ],
+        "websiteURL": "https://x2v.light-ai.top",
+        "brandColor": "#087E95",
+        "composerIcon": "./assets/lightx2v-32.png",
+        "logo": "./assets/lightx2v-192.png"
+      }
+    }
+  }
+}

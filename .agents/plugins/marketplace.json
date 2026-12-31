@@ -1,0 +1,20 @@
+{
+  "name": "lightx2v-skills",
+  "interface": {
+    "displayName": "LightX2V Skills"
+  },
+  "plugins": [
+    {
+      "name": "lightx2v-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/lightx2v-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

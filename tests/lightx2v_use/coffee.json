@@ -1,0 +1,160 @@
+{
+  "description": "Synthetic Cold Brew QA. Reduced real CLI receipts. The remote shape is illustrative only.",
+  "prompt": "缓慢推进，保持咖啡瓶标签和棕色玻璃清晰。",
+  "asset": {
+    "sha256": "d3b669d59d52da82817fd78ddcc863d1e4438b7959119c151e393217fea0751c",
+    "width": 540,
+    "height": 960
+  },
+  "project": "da8f3202-b1c6-55b7-990b-eb288185510c",
+  "variants": [
+    {
+      "label": "A",
+      "node_id": "create-47be52c26fce5204a2c989d81e4a3ea8",
+      "task": "i2av",
+      "model": "MiniMax-H3-API"
+    },
+    {
+      "label": "B",
+      "node_id": "create-273c36f5591f54c5b49fc4abf082a1f7",
+      "task": "i2av",
+      "model": "Seedance-2.5"
+    }
+  ],
+  "cli": {
+    "operation": {
+      "operation_id": "sim-pair-01",
+      "kind": "run",
+      "found": true,
+      "phase": "accepted",
+      "accepted": true,
+      "run_id": "69cbf450-0445-53fe-8e01-2585ab74cc94",
+      "status": "succeeded"
+    },
+    "models": [
+      {
+        "model_cls": "MiniMax-H3-API",
+        "task": "i2av",
+        "stage": "single_stage"
+      },
+      {
+        "model_cls": "MiniMax-H3",
+        "task": "i2av",
+        "stage": "single_stage"
+      },
+      {
+        "model_cls": "Seedance-2.5",
+        "task": "i2av",
+        "stage": "single_stage"
+      }
+    ],
+    "quote": {
+      "min_credits": 3550,
+      "max_credits": 3550,
+      "complete": true,
+      "items": [
+        {
+          "model_cls": "Seedance-2.5",
+          "task_type": "i2av",
+          "quoted_credits": 3050,
+          "node_id": "create-273c36f5591f54c5b49fc4abf082a1f7"
+        },
+        {
+          "model_cls": "MiniMax-H3-API",
+          "task_type": "i2av",
+          "quoted_credits": 500,
+          "node_id": "create-47be52c26fce5204a2c989d81e4a3ea8"
+        }
+      ]
+    },
+    "status": {
+      "nodes_to_run": [
+        "create-273c36f5591f54c5b49fc4abf082a1f7",
+        "create-47be52c26fce5204a2c989d81e4a3ea8"
+      ],
+      "run_id": "69cbf450-0445-53fe-8e01-2585ab74cc94",
+      "status": "succeeded",
+      "nodes": {
+        "create-273c36f5591f54c5b49fc4abf082a1f7": {
+          "task_id": "e832bcbf-cb9c-43a5-b826-447bb995bb06",
+          "status": "SUCCESS"
+        },
+        "create-47be52c26fce5204a2c989d81e4a3ea8": {
+          "task_id": "3a9a27df-9bd2-48cf-ad86-4a66b87388bc",
+          "status": "SUCCESS"
+        }
+      }
+    },
+    "outputs": [
+      {
+        "node_id": "create-273c36f5591f54c5b49fc4abf082a1f7",
+        "task_id": "e832bcbf-cb9c-43a5-b826-447bb995bb06",
+        "port_id": "out-video",
+        "output_name": "output_video",
+        "kind": "video"
+      },
+      {
+        "node_id": "create-47be52c26fce5204a2c989d81e4a3ea8",
+        "task_id": "3a9a27df-9bd2-48cf-ad86-4a66b87388bc",
+        "port_id": "out-video",
+        "output_name": "output_video",
+        "kind": "video"
+      }
+    ]
+  },
+  "future_mcp_simulation": {
+    "structuredContent": {
+      "models": [
+        {
+          "operation": "i2av",
+          "id": "Seedance-2.5"
+        },
+        {
+          "operation": "i2av",
+          "id": "MiniMax-H3"
+        },
+        {
+          "operation": "i2av",
+          "id": "MiniMax-H3-API"
+        }
+      ],
+      "request_id": "sim-pair-01",
+      "admitted": true,
+      "execution": "69cbf450-0445-53fe-8e01-2585ab74cc94",
+      "state": "succeeded",
+      "project_id": "da8f3202-b1c6-55b7-990b-eb288185510c",
+      "total_credits": 3550,
+      "complete": true,
+      "targets": [
+        {
+          "node": "create-47be52c26fce5204a2c989d81e4a3ea8",
+          "model": "MiniMax-H3-API",
+          "operation": "i2av",
+          "cost": 500,
+          "copies": 1,
+          "state": "SUCCESS",
+          "job": "3a9a27df-9bd2-48cf-ad86-4a66b87388bc",
+          "artifact": {
+            "kind": "video",
+            "port_id": "out-video",
+            "output_name": "output_video"
+          }
+        },
+        {
+          "node": "create-273c36f5591f54c5b49fc4abf082a1f7",
+          "model": "Seedance-2.5",
+          "operation": "i2av",
+          "cost": 3050,
+          "copies": 1,
+          "state": "SUCCESS",
+          "job": "e832bcbf-cb9c-43a5-b826-447bb995bb06",
+          "artifact": {
+            "kind": "video",
+            "port_id": "out-video",
+            "output_name": "output_video"
+          }
+        }
+      ]
+    }
+  }
+}

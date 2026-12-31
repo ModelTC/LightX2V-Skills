@@ -1,0 +1,4 @@
+interface:
+  display_name: "LightX2V Studio"
+  short_description: "图片、视频、数字人与画布创作"
+  default_prompt: "用 $studio-entry 为这张商品图选两个视频模型，只比较效果预期和积分。"
